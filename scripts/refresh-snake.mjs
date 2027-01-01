@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const [templateFile, gridFile, outputFile] = process.argv.slice(2);
-const template = readFileSync(templateFile, 'utf8');
+const palette = {"#262027":"#20313c","#541623":"#26475b","#88182c":"#32647e","#c11f39":"#4687a6","#ef5267":"#79b4d2","#ff3d58":"#88c4e2"};
+const template = Object.entries(palette).reduce((svg, [oldColor, newColor]) =>
+  svg.replaceAll(oldColor, newColor), readFileSync(templateFile, 'utf8'));
 const grid = readFileSync(gridFile, 'utf8');
 const cellPattern = /<rect class="c(?: (c[0-9a-z]+))?" x="(\d+)" y="(\d+)" rx="2" ry="2"\/>/g;
 const levels = new Map([...grid.matchAll(/\.c\.(c[0-9a-z]+)\{fill:var\(--c([1-4])\)/g)]
