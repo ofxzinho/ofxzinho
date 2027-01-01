@@ -9,8 +9,8 @@ const cells = [...source.matchAll(/<rect class="c(?: (c[0-9a-z]+))?" x="(\d+)" y
   .map(([, id, x, y]) => ({ id, x: Number(x), y: Number(y) }));
 if (!cells.length) throw new Error('Contribution grid is missing from the source SVG');
 
-const palette = ['#262027', '#541623', '#88182c', '#c11f39', '#ef5267'];
-const snakeColor = '#ff3d58';
+const palette = ['#20313c', '#26475b', '#32647e', '#4687a6', '#79b4d2'];
+const snakeColor = '#88c4e2';
 const levels = new Map([...source.matchAll(/\.c\.(c[0-9a-z]+)\{fill:var\(--c([1-4])\)/g)]
   .map(([, id, level]) => [id, Number(level)]));
 const step = 16;
